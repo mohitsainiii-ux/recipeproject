@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Project</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container{
+            width: 80%;
+            margin: auto;
+        }
+
+        form{
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        input, textarea{
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .recipe-card{
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        img{
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        .btn{
+            text-decoration: none;
+            padding: 8px 15px;
+            background: black;
+            color: white;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🍔 Recipe Project</h1>
+
+    <!-- Add Recipe Form -->
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Recipe Name</label>
+
+        <input type="text"
+               name="receipe_name"
+               placeholder="Enter recipe name"
+               required>
+
+        <label>Description</label>
+
+        <textarea name="receipe_description"
+                  placeholder="Enter description"
+                  rows="5"
+                  required></textarea>
+
+        <label>Recipe Image</label>
+
+        <input type="file"
+               name="receipe_image">
+
+        <button type="submit">
+            Add Recipe
+        </button>
+
+    </form>
+
+    <!-- Search Form -->
+
+    <form>
+
+        <input type="text"
+               name="search"
+               placeholder="Search recipe">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <!-- Recipe List -->
+
+    {% for receipe in receipes %}
+
+    <div class="recipe-card">
+
+        <h2>{{ receipe.receipe_name }}</h2>
+
+        <p>{{ receipe.receipe_description }}</p>
+
+        {% if receipe.receipe_image %}
+
+            <img src="{{ receipe.receipe_image.url }}"
+                 width="250">
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="/delete-receipe/{{ receipe.id }}/"
+           class="btn">
+
+           Delete
+
+        </a>
+
+        <a href="/update-receipe/{{ receipe.id }}/"
+           class="btn">
+
+           Update
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

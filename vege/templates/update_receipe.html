@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Recipe</title>
+</head>
+<body>
+
+<h1>Update Recipe</h1>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <input type="text" name="receipe_name"
+    value="{{ receipe.receipe_name }}">
+
+    <br><br>
+
+    <textarea name="receipe_description">
+{{ receipe.receipe_description }}
+    </textarea>
+
+    <br><br>
+
+    <input type="file" name="receipe_image">
+
+    <br><br>
+
+    <button type="submit">Update</button>
+
+</form>
+
+</body>
+</html>
